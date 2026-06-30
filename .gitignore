@@ -1,0 +1,39 @@
+# ===== 数据输出 =====
+output/
+data/
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+.eggs/
+
+# ===== 虚拟环境 =====
+venv/
+.venv/
+env/
+
+# ===== IDE =====
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ===== Jupyter =====
+.ipynb_checkpoints/
+
+# ===== 系统文件 =====
+.DS_Store
+Thumbs.db
+
+# ===== 测试输出 =====
+test_output/
+
+# ===== 用户实验输出 =====
+*.png
+*.jpg
+*.gif
+
+# ===== 用户模型权重 =====
+*.pth

@@ -1,0 +1,46 @@
+<robot name="three_linkage">
+  <!-- 指关节，k为前缀，可以前后旋转，有限位 -->
+  <link name="world">
+  </link>
+
+  <joint name = "fixedpoint" type = "fixed">
+		<parent link="world"/>    
+		<child link="finger_shell"/>    
+		<origin xyz="0.0 0.0 0.0"/>    
+
+	</joint>
+
+  <link name="finger_shell">
+    <collision>
+      <geometry>
+        <mesh filename="assets/sensor/sensor_shell.STL" scale="1.00 1.00 1.00"/>
+      </geometry>
+      <origin rpy="0.0 0 -1.5707" xyz="0 0.0 0.0"/>
+    </collision>
+
+    <inertial>
+				<mass value="1.00165412"/>
+				<inertia ixx="0.01956e-6" iyy="0.08665e-6" izz="0.08404e-6" ixy="0.0021e-6" ixz="0.0" iyz="0.0"/>
+    </inertial>
+  </link>
+
+  <link name="finger_volume">
+		<fem>
+			<origin rpy="0.0 1.5707 0.0" xyz="0.0 -0.015 0.0"/>
+			<density value="1.07e3"/>
+			<youngs value="68900.0"/>
+			<poissons value="0.416454280.55"/>
+			<damping value="0.000"/>
+			<attachDistance value="1.0e-5"/>
+			<tetmesh filename="assets/sensor/output_tet.tet"/>
+		</fem>
+  </link>
+
+  <joint name="finger1" type="fixed">
+    <parent link="finger_shell"/>
+    <child link="finger_volume"/>
+    <origin rpy="0 0 0" xyz="0 0.0 0"/>
+
+  </joint>
+
+</robot>
